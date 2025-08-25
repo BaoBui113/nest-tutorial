@@ -7,3 +7,7 @@ export const jwtConstants = {
 
 export const IS_PUBLIC_KEY = 'isPublic';
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
+
+export const IS_REQUIRED_PERMISSIONS = 'requiredPermissions';
+export const RequiredPermissions = (...permissions: string[]) =>
+  SetMetadata(IS_REQUIRED_PERMISSIONS, permissions);

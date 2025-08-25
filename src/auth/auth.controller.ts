@@ -25,11 +25,27 @@ export class AuthController {
   @Public()
   @Post('login')
   async login(@Body() loginAuthDto: LoginAuthDto) {
+    console.log('In vao day 113');
+
     return this.authService.login(loginAuthDto);
   }
   @UseGuards(AuthGuard)
   @Get('profile')
-  getProfile(@Request() req) {
+  getProfile(@Request() req: { user: LoginAuthDto }): LoginAuthDto {
     return req.user;
   }
+
+  //   @Delete('delete')
+  //   @UseGuards(AuthGuard, PermissionGuard)
+  //   @SetMetadata('permissions', ['ADD_USER'])
+  //   delete(
+  //     @Request()
+  //     req: {
+  //       user: {
+  //         sub: number;
+  //       };
+  //     },
+  //   ) {
+  //     return 'Delete oke';
+  //   }
 }

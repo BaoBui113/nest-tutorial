@@ -2,9 +2,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinTable,
+  ManyToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Roles } from './role.entity';
 
 @Entity({
   name: 'jwt_user',
@@ -31,4 +34,16 @@ export class Auth {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  //   @ManyToMany(() => Permission)
+  //   @JoinTable({
+  //     name: 'user_permissions',
+  //   })
+  //   permissions: Permission[];
+
+  @ManyToMany(() => Roles)
+  @JoinTable({
+    name: 'user_roles',
+  })
+  roles: Roles[];
 }
